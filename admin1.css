@@ -1,0 +1,309 @@
+/* Réinitialisation et base (identique au tableau_bord.css) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f4f6f9;
+}
+
+/* Barre de navigation (strictement identique au tableau de bord) */
+/* ─────────────────────────────
+   NAVBAR BudgetApp
+───────────────────────────── */
+
+.navbar {
+    background: #1f1f1f;
+    padding: 12px 25px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.25);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* CONTAINER LINKS */
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+}
+
+/* LOGO */
+
+
+/* LINKS */
+.nav-links a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+
+    color: #ffffff;
+    text-decoration: none;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    padding: 8px 12px;
+    border-radius: 8px;
+
+    transition: all 0.25s ease-in-out;
+}
+
+/* ICONS */
+.nav-links a i {
+    font-size: 14px;
+}
+
+/* HOVER EFFECT */
+.nav-links a:hover {
+    background: #ff9800;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+/* ACTIVE LINK (optionnel) */
+.nav-links a.active {
+    background: #ff9800;
+    color: #fff;
+}
+
+/* ADMIN LINK SPECIAL (optionnel) */
+.nav-links a[href="admin.php"] {
+    color: #ffcc80;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .nav-links {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+
+    .navbar {
+        padding: 10px 15px;
+    }
+
+    .nav-links a {
+        width: 100%;
+    }
+}
+
+
+/* Conteneur principal (carte blanche) */
+.container {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 2rem;
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.container:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* En-tête de la page (style comme dans le dashboard) */
+h1 {
+    font-size: 2rem;
+    color: #333;
+    margin-bottom: 0.5rem;
+    border-left: 5px solid #ff9800;
+    padding-left: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+h1 i {
+    color: #ff9800;
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+    color: #333;
+    margin: 2rem 0 1rem;
+    border-bottom: 2px solid #ddd;
+    padding-bottom: 0.5rem;
+}
+
+/* Message de bienvenue */
+p {
+    color: #666;
+    margin-bottom: 1rem;
+}
+
+p b {
+    color: #333;
+}
+
+/* Messages de succès */
+.success {
+    background: #d4edda;
+    color: #155724;
+    border-left: 4px solid #28a745;
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Bouton d'ajout */
+.add-user {
+    margin-bottom: 1.5rem;
+    text-align: right;
+}
+
+.btn-add {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #ff9800;
+    color: white;
+    text-decoration: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.2s;
+    border: none;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-add:hover {
+    background: #e68900;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.btn-add i {
+    font-size: 1.2rem;
+}
+
+/* Tableau */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+}
+
+thead {
+    background: #f8f9fa;
+    border-bottom: 2px solid #e2e8f0;
+}
+
+th {
+    text-align: left;
+    padding: 1rem;
+    font-weight: 600;
+    color: #333;
+    font-size: 0.95rem;
+}
+
+td {
+    padding: 1rem;
+    border-bottom: 1px solid #e2e8f0;
+    color: #666;
+}
+
+tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* Actions dans le tableau */
+.actions {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+}
+
+.btn-edit, .btn-delete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    transition: all 0.2s;
+    text-decoration: none;
+}
+
+.btn-edit {
+    background: #ff9800;
+    color: white;
+}
+
+.btn-edit:hover {
+    background: #e68900;
+    transform: scale(1.1);
+}
+
+.btn-delete {
+    background: #dc3545;
+    color: white;
+}
+
+.btn-delete:hover {
+    background: #c82333;
+    transform: scale(1.1);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .navbar {
+        justify-content: center;
+        padding: 1rem;
+    }
+    .nav-links a {
+        margin: 0 0.75rem;
+    }
+    .container {
+        padding: 1.5rem;
+    }
+    h1 {
+        font-size: 1.6rem;
+    }
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+    .add-user {
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    h1 {
+        font-size: 1.4rem;
+    }
+    .btn-add {
+        width: 100%;
+        justify-content: center;
+    }
+}
